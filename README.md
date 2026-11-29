@@ -1,3 +1,19 @@
+# ShiftWise
+
+A full-stack application for tracking work shifts,
+working hours, and estimated gross earnings.
+
+## Tech Stack
+
+- Frontend: React + TypeScript
+- Backend: ASP.NET Core (C#)
+- Database: PostgreSQL
+- Containerization: Docker
+
+## Project Status
+
+In development.
+
 
 ## Local Development
 

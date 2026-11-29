@@ -1,24 +1,72 @@
 
-# ShiftWise
+## Local Development
 
-A full-stack application for tracking work shifts, working hours, and estimated gross earnings.
+### Requirements
+- Node.js and npm
+- .NET 10 SDK
+- Docker Desktop
+- Git
 
-## Tech Stack
+### 1. Start PostgreSQL
 
-- Frontend: React + TypeScript
-- Backend: ASP.NET Core (C#)
-- Database: PostgreSQL
-- Containerization: Docker
+From the project root:
 
-## Planned Features
+```bash
+docker compose up -d
+```
 
-- Employer management with configurable hourly rates
-- Shift recording and tracking
-- Weekly working hours and earnings reports
-- All-time statistics and employer breakdowns
-- Dashboard with work summaries
+Create a local `.env` file containing
+`POSTGRES_USER` and `POSTGRES_PASSWORD`.
+Never commit credentials to Git.
 
-## Project Status
+### 2. Start the Backend
 
-In development.
-  
+```bash
+cd backend
+dotnet run
+```
+
+Configure `ConnectionStrings:DefaultConnection`
+through .NET User Secrets before starting.
+
+Development API: http://localhost:5268
+
+Database check: /api/health/database
+
+### 3. Start the Frontend
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: http://localhost:5173
+
+### 4. Verify
+
+```bash
+npm run lint
+npm run build
+```
+
+Run these commands inside the frontend folder.
+
+For the backend:
+
+```bash
+dotnet build
+```
+
+Run this inside the backend folder.
+
+## Git Workflow
+
+- `main` is our primary branch.
+- Use feature branches for development tasks.
+- Use descriptive Conventional Commit messages.
+- Open a pull request to merge completed features.
+- Run relevant checks before merging.
+- Never commit passwords or local secret files.

@@ -14,10 +14,10 @@ working hours, and estimated gross earnings.
 
 In development.
 
-
 ## Local Development
 
 ### Requirements
+
 - Node.js and npm
 - .NET 10 SDK
 - Docker Desktop
@@ -25,33 +25,41 @@ In development.
 
 ### 1. Start PostgreSQL
 
+Create a local `.env` file in the project root containing
+`POSTGRES_USER` and `POSTGRES_PASSWORD`.
+
+Never commit credentials to Git.
+
 From the project root:
 
 ```bash
 docker compose up -d
 ```
 
-Create a local `.env` file containing
-`POSTGRES_USER` and `POSTGRES_PASSWORD`.
-Never commit credentials to Git.
-
 ### 2. Start the Backend
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
-dotnet run
 ```
 
 Configure `ConnectionStrings:DefaultConnection`
 through .NET User Secrets before starting.
 
-Development API: http://localhost:5268
+```bash
+dotnet run
+```
 
-Database check: /api/health/database
+Development API: https://localhost:5268
+
+Database check: /api/Database/connection
+
+Swagger UI: https://localhost:5268/swagger
 
 ### 3. Start the Frontend
 
-In another terminal:
+In another terminal, from the project root:
 
 ```bash
 cd frontend
@@ -63,20 +71,18 @@ Frontend: http://localhost:5173
 
 ### 4. Verify
 
+Run these commands inside the frontend folder:
+
 ```bash
 npm run lint
 npm run build
 ```
 
-Run these commands inside the frontend folder.
-
-For the backend:
+For the backend, run this inside the backend folder:
 
 ```bash
 dotnet build
 ```
-
-Run this inside the backend folder.
 
 ## Git Workflow
 

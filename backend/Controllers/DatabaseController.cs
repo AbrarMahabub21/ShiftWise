@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
+using Microsoft.VisualBasic;
 using Npgsql;
 
 namespace ShiftWise.Api.Controllers;
@@ -17,15 +20,36 @@ public class DatabaseController : ControllerBase
     }
 
     [HttpGet]
-    [Route("connection")]
+    [Route("connection")] // https://localhost:5268/api/Database/connection
     public async Task<IActionResult> ConnectionChecker()
     {
-        var ConnectionString = configuration.GetConnectionString("DefaultConnection");
-        await using var Connection = new NpgsqlConnection(ConnectionString);
+        if (!webHostEnvironment.IsDevelopment())
+        {
+            return NotFound("It has to be in the development environment!");
+        }
 
-        await Connection.OpenAsync();
+        var ConnectionString = configuration.GetConnectionString("Defaultconnection");
 
-        return Ok("Database Connected!");
+        if (string.IsNullOrEmpty(ConnectionString))
+        {
+            return StatusCode(500, "Database configuration missing");
+        }
+
+        
+        try
+        {
+            await using var Connection = new NpgsqlConnection(ConnectionString);
+            await Connection.OpenAsync();
+
+            await using var command = new NpgsqlCommand("Select 1", Connection);
+            var result = await command.ExecuteScalarAsync();
+            
+            return Ok("Database connected!");
+        }
+        catch (NpgsqlException)
+        {
+            return StatusCode(503, "Database isn't available!");
+        }        
     }
 }
 

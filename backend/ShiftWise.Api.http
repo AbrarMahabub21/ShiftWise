@@ -1,6 +1,6 @@
-@ShiftWise.Api_HostAddress = http://localhost:5268
+@ShiftWise.Api_HostAddress = https://localhost:5268
 
-GET {{ShiftWise.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{ShiftWise.Api_HostAddress}}/api/Database/connection
+Accept: text/plain
 
 ###
